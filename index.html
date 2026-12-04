@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e3a8a">
+<meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" id="appleIcon" href="icon.svg">
 <style>
-:root{--blu:#1e3a8a;--blu2:#2563eb;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--ok:#16a34a;--red:#dc2626}
+:root{--acc:#111;--ink:#0a0a0a;--muted:#71717a;--line:#e4e4e7;--bg:#f4f4f5;--red:#dc2626}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -21,99 +21,108 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;back
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 
 /* ===== APP ===== */
-.appbar{position:sticky;top:0;z-index:10;background:var(--blu);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.appbar{position:sticky;top:0;z-index:10;background:#0a0a0a;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.appbar::after{content:"";display:block;height:5px;margin:0 -14px;background:repeating-linear-gradient(90deg,#fff 0 12px,#0a0a0a 12px 24px)}
 .appbar-row{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto}
 .appbar h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.3px}
-.appbar .sub{font-size:12px;opacity:.75;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .sub{font-size:12px;opacity:.7;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs{display:flex;max-width:900px;margin:8px auto 0}
-.tab{flex:1;background:none;border:0;color:#c7d2fe;font:inherit;font-weight:700;font-size:15px;padding:11px 0;border-bottom:3px solid transparent;cursor:pointer}
+.tab{flex:1;background:none;border:0;color:#a1a1aa;font:inherit;font-weight:700;font-size:15px;padding:11px 0;border-bottom:3px solid transparent;cursor:pointer}
 .tab.on{color:#fff;border-color:#fff}
 main{max-width:900px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
 .panel{display:none}.panel.on{display:block}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.card h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--blu);margin:0 0 12px;font-weight:800}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--acc);margin:0 0 12px;font-weight:900}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.f input{font:inherit;font-size:16px;font-weight:500;color:var(--ink);letter-spacing:0;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;width:100%}
-.f input:focus,.add input:focus{outline:2px solid var(--blu2);border-color:transparent}
+.f input{font:inherit;font-size:16px;font-weight:500;color:var(--ink);letter-spacing:0;padding:11px 12px;border:1px solid #d4d4d8;border-radius:10px;background:#fff;width:100%}
+.f input:focus,.add input:focus{outline:2px solid #111;border-color:transparent}
 .btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:11px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative}
-.btn-p{background:var(--blu);color:#fff}
-.btn-o{background:#fff;color:#334155;border:1px solid #cbd5e1}
-.btn-g{background:var(--ok);color:#fff}
-.btn-w{background:rgba(255,255,255,.18);color:#fff}
+.btn-p{background:#111;color:#fff}
+.btn-o{background:#fff;color:#27272a;border:1px solid #d4d4d8}
+.btn-k{background:#111;color:#fff;border:2px solid #fff}
+.btn-w{background:rgba(255,255,255,.15);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap}
-.row .btn{flex:1 1 150px}
-.logo-row{display:flex;align-items:center;gap:12px;margin-top:14px}
-.logo-prev{flex:none;width:60px;height:60px;border:1px dashed #cbd5e1;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:10px;text-align:center;background:#f8fafc}
+.row .btn{flex:1 1 130px}
+.logo-row{display:flex;align-items:center;gap:12px}
+.logo-row + .logo-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.logo-lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.logo-prev{flex:none;width:60px;height:60px;border:1px dashed #d4d4d8;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:10px;text-align:center;background:#fafafa}
 .logo-prev img{max-width:100%;max-height:100%;display:none}
 .hint{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.45}
 
 /* rosa */
 .add{display:flex;gap:8px;margin-bottom:10px}
-.add input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;text-transform:uppercase}
+.add input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #d4d4d8;border-radius:10px;text-transform:uppercase}
 .count{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
 .count.warn{color:var(--red)}
 .plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.pi{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:6px 8px;user-select:none;-webkit-user-select:none}
-.pi.off{opacity:.5}
-.pi.drag{background:#dbeafe;border-color:var(--blu2);box-shadow:0 8px 20px rgba(30,58,138,.25);transform:scale(1.02)}
-.handle{touch-action:none;cursor:grab;color:#94a3b8;font-size:22px;padding:6px 8px;line-height:1}
-.num{flex:none;min-width:32px;text-align:center;font-weight:800;font-size:13px;border-radius:7px;padding:5px 0;background:var(--blu);color:#fff}
-.pi.off .num{background:#94a3b8;font-size:10px}
+.pi{display:flex;align-items:center;gap:8px;background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:6px 8px;user-select:none;-webkit-user-select:none}
+.pi.off{opacity:.45}
+.pi.drag{background:#e4e4e7;border-color:#111;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:scale(1.02)}
+.handle{touch-action:none;cursor:grab;color:#a1a1aa;font-size:22px;padding:6px 8px;line-height:1}
+.num{flex:none;min-width:32px;text-align:center;font-weight:800;font-size:13px;border-radius:7px;padding:5px 0;background:#111;color:#fff}
+.pi.off .num{background:#a1a1aa;font-size:10px}
 .pname{flex:1;min-width:0;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pi input[type=checkbox]{flex:none;width:22px;height:22px;accent-color:var(--blu);margin:0}
-.pi select{font:inherit;font-size:14px;font-weight:700;padding:5px 4px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:var(--red)}
+.pi input[type=checkbox]{flex:none;width:22px;height:22px;accent-color:#111;margin:0}
+.pi select{font:inherit;font-size:14px;font-weight:800;padding:5px 4px;border:1px solid #d4d4d8;border-radius:7px;background:#fff;color:#111}
 .del{background:none;border:0;color:var(--red);font-size:24px;line-height:1;padding:2px 6px;cursor:pointer}
 
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 8px 20px rgba(22,163,74,.35);padding:15px 22px;border-radius:30px;font-size:16px}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 8px 22px rgba(0,0,0,.35);padding:15px 22px;border-radius:30px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== FOGLIO A4 ===== */
 .sheet-wrap{margin:0 auto;overflow:hidden}
-.sheet{width:210mm;height:297mm;padding:12mm 10mm;background:#fff;color:var(--ink);transform-origin:top left;box-shadow:0 4px 24px rgba(0,0,0,.12);display:flex;flex-direction:column;overflow:hidden;font-size:3mm;line-height:1.2}
+.sheet{width:210mm;height:297mm;padding:12mm 10mm;background:#fff;color:#0a0a0a;transform-origin:top left;box-shadow:0 4px 24px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden;font-size:3mm;line-height:1.2}
 .sheet>*{flex:none}
 
-.s-top{height:16mm;display:grid;grid-template-columns:18mm 1fr 18mm;align-items:center;border-bottom:.7mm solid var(--blu)}
-.s-logo{width:16mm;height:14mm;display:flex;align-items:center;justify-content:center}
+/* intestazione compatta */
+.s-head{height:18mm;display:grid;grid-template-columns:17mm 1fr 17mm 22mm;gap:2mm}
+.s-logo{border:.3mm dashed #a3a3a3;border-radius:1mm;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.s-logo span{font-size:2mm;color:#a3a3a3;text-transform:uppercase;font-weight:700;line-height:1.2}
 .s-logo img{max-width:100%;max-height:100%;object-fit:contain;display:none}
-.s-title{text-align:center}
-.s-title h2{margin:0;font-size:6.2mm;font-weight:900;letter-spacing:1.2mm;color:var(--blu);text-transform:uppercase}
-.s-title div{font-size:3mm;font-weight:700;color:#475569;letter-spacing:.5mm;text-transform:uppercase;margin-top:.5mm}
-
-.s-meta{height:6mm;display:flex;justify-content:space-between;align-items:center;font-size:2.9mm;font-weight:700;border-bottom:.4mm solid var(--ink);gap:2mm}
-.s-meta span:nth-child(2){flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.s-match{height:9.5mm;margin-top:1.5mm;display:grid;grid-template-columns:1fr auto;gap:1.5mm;overflow:hidden}
-.s-match .t{background:var(--blu);color:#fff;border-radius:1mm;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:3.8mm;text-transform:uppercase;letter-spacing:.3mm;padding:0 2mm;text-align:center;overflow:hidden}
-.s-score{display:flex;gap:1.5mm}
-.s-score div{width:24mm;height:100%;border:.4mm solid var(--ink);border-radius:1mm;text-align:center;overflow:hidden}
-.s-score span{display:block;font-size:2.2mm;font-weight:800;color:var(--blu);text-transform:uppercase;border-bottom:.25mm solid #94a3b8;line-height:3mm}
-.s-score i{font-style:normal;font-size:4mm;font-weight:800;line-height:5mm;color:#94a3b8}
+.s-logo.has{border-color:transparent}
+.s-logo.has img{display:block}
+.s-logo.has span{display:none}
+.s-mid{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.s-kicker{display:flex;justify-content:space-between;align-items:baseline;text-transform:uppercase;line-height:4mm;white-space:nowrap;overflow:hidden}
+.s-kicker b{font-weight:900;font-size:3.4mm;letter-spacing:.8mm}
+.s-kicker span{font-weight:700;font-size:2.7mm;letter-spacing:.4mm;color:#525252;overflow:hidden;text-overflow:ellipsis;margin-left:2mm}
+.s-mid .t{height:7.5mm;background:#111;color:#fff;border-radius:1mm;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:3.8mm;text-transform:uppercase;letter-spacing:.3mm;padding:0 2mm;white-space:nowrap;overflow:hidden}
+.s-meta{display:flex;justify-content:space-between;gap:2mm;font-size:2.7mm;font-weight:700;line-height:4mm;white-space:nowrap}
+.s-meta span:nth-child(2){flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.s-score{border:.5mm solid #111;border-radius:1mm;text-align:center;display:flex;flex-direction:column;overflow:hidden}
+.s-score span{background:#111;color:#fff;font-size:2.4mm;font-weight:800;text-transform:uppercase;letter-spacing:.4mm;line-height:3.6mm}
+.s-score i{flex:1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:5mm;font-weight:800;color:#bdbdbd}
+.s-stripe{height:1.2mm;margin-top:1.2mm;background:repeating-linear-gradient(90deg,#111 0 2.5mm,#fff 2.5mm 5mm);border-top:.2mm solid #111;border-bottom:.2mm solid #111}
 
 .s-boxes{margin-top:1.5mm;display:grid;grid-template-columns:1fr 1fr;gap:1.5mm}
-.box{border:.4mm solid var(--ink);border-radius:1mm;padding:.8mm 1.5mm;height:12mm;overflow:hidden}
+.box{border:.4mm solid #111;border-radius:1mm;padding:.8mm 1.5mm;height:12mm;overflow:hidden}
 .box.big{height:18mm}
-.lined{background-color:#fff;background-image:linear-gradient(to bottom,transparent calc(100% - .25mm),#cbd5e1 calc(100% - .25mm));background-size:100% 5.5mm;background-position:0 3.5mm}
-.box b{display:block;position:relative;background:#fff;font-size:2.4mm;color:var(--blu);text-transform:uppercase;font-weight:800;letter-spacing:.2mm;border-bottom:.25mm solid #94a3b8;padding-bottom:.4mm}
+.lined{background-color:#fff;background-image:linear-gradient(to bottom,transparent calc(100% - .25mm),#d4d4d4 calc(100% - .25mm));background-size:100% 5.5mm;background-position:0 3.5mm}
+.box b{display:block;position:relative;background:#fff;font-size:2.4mm;color:#111;text-transform:uppercase;font-weight:900;letter-spacing:.2mm;border-bottom:.25mm solid #737373;padding-bottom:.4mm}
 
 .s-table{width:100%;border-collapse:collapse;margin-top:1.5mm;table-layout:fixed}
-.s-table th,.s-table td{border:.3mm solid var(--ink);padding:0 1mm;text-align:center;font-size:3mm}
-.s-table th{height:5mm;background:#e2e8f0;font-size:2.4mm;font-weight:800;text-transform:uppercase;letter-spacing:.2mm}
+.s-table th,.s-table td{border:.3mm solid #111;padding:0 1mm;text-align:center;font-size:3mm}
+.s-table th{height:5mm;background:#111;color:#fff;font-size:2.4mm;font-weight:800;text-transform:uppercase;letter-spacing:.2mm}
 .s-table td{height:5.4mm}
-.s-table tbody tr:nth-child(even) td{background:#f8fafc}
-.s-table td.num{font-weight:900;color:var(--blu);background:#eef2ff!important}
+.s-table tbody tr:nth-child(even) td{background:#f5f5f5}
+.s-table td.num{font-weight:900;background:#e5e5e5!important}
 .s-table td.name{text-align:left;font-weight:700;padding-left:2mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:3.2mm}
-.s-table td.role{font-weight:800;color:var(--red)}
+.s-table td.role{font-weight:900}
 
-.s-opp-t{margin-top:1.5mm;height:4.5mm;display:flex;align-items:center;gap:2mm;font-size:2.8mm;font-weight:800;color:var(--blu);text-transform:uppercase;letter-spacing:.6mm}
-.s-opp-t::before,.s-opp-t::after{content:"";flex:1;height:.3mm;background:var(--blu)}
-.sheet>.s-opp{flex:1 1 0;min-height:0;display:grid;grid-template-columns:92mm 1fr;gap:1.5mm;margin-top:.5mm}
-.s-field{position:relative;border:.4mm solid var(--ink);border-radius:1mm;overflow:hidden;background:#fff}
+.s-opp-t{margin-top:1.5mm;height:4.5mm;display:flex;align-items:center;gap:2mm;font-size:2.8mm;font-weight:900;text-transform:uppercase;letter-spacing:.6mm}
+.s-opp-t::before,.s-opp-t::after{content:"";flex:1;height:.3mm;background:#111}
+.sheet>.s-opp{flex:1 1 0;min-height:0;display:grid;grid-template-columns:86mm 1fr;gap:1.5mm;margin-top:.5mm}
+.s-left{display:flex;flex-direction:column;gap:1.5mm;min-height:0}
+.s-field{flex:none;position:relative;aspect-ratio:1090/690;border:.4mm solid #111;border-radius:1mm;overflow:hidden;background:#fff}
+@supports not (aspect-ratio:1){.s-field{height:54mm}}
 .s-field svg{position:absolute;top:.8mm;left:.8mm;width:calc(100% - 1.6mm);height:calc(100% - 1.6mm)}
-.s-opp .box{height:auto}
+.s-left .box{flex:1 1 0;min-height:0;height:auto}
+.s-opp>.box{height:auto}
 
-.s-foot{margin-top:1.5mm;height:5mm;border-top:.4mm solid var(--blu);padding-top:.8mm;text-align:center;font-size:3mm;font-weight:800;letter-spacing:.5mm;text-transform:uppercase}
+.s-foot{margin-top:1.5mm;height:5mm;border-top:.4mm solid #111;padding-top:.8mm;text-align:center;font-size:3mm;font-weight:900;letter-spacing:.6mm;text-transform:uppercase}
 
 /* ===== STAMPA ===== */
 @page{size:A4 portrait;margin:12mm 10mm}
@@ -164,17 +173,35 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
     </div>
 
     <div class="card">
+      <h2>Loghi</h2>
+      <div class="logo-row">
+        <div class="logo-prev" id="logoPrev"><img alt=""><span>Nessun logo</span></div>
+        <div style="flex:1">
+          <div class="logo-lbl">La nostra squadra</div>
+          <div class="row">
+            <label class="btn btn-o">🖼️ Carica<input type="file" accept="image/*" id="logoInput" class="vh"></label>
+            <button class="btn btn-o" id="btnLogoDel">Rimuovi</button>
+          </div>
+        </div>
+      </div>
+      <div class="logo-row">
+        <div class="logo-prev" id="oppPrev"><img alt=""><span>Nessun logo</span></div>
+        <div style="flex:1">
+          <div class="logo-lbl">Avversario</div>
+          <div class="row">
+            <label class="btn btn-o">🖼️ Carica<input type="file" accept="image/*" id="oppLogoInput" class="vh"></label>
+            <button class="btn btn-o" id="btnOppDel">Rimuovi</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Se un logo manca, sul foglio resta un riquadro vuoto: puoi disegnarlo o scriverci a mano.</p>
+    </div>
+
+    <div class="card">
       <h2>Società</h2>
       <div class="grid">
         <label class="f">Nome squadra / società<input id="in_teamName"></label>
         <label class="f">Motto piè di pagina<input id="in_motto"></label>
-      </div>
-      <div class="logo-row">
-        <div class="logo-prev" id="logoPrev"><img alt=""><span>Nessun logo</span></div>
-        <div class="row" style="flex:1">
-          <label class="btn btn-o">🖼️ Carica logo<input type="file" accept="image/*" id="logoInput" class="vh"></label>
-          <button class="btn btn-o" id="btnLogoDel">Rimuovi logo</button>
-        </div>
       </div>
     </div>
 
@@ -185,7 +212,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
         <button class="btn btn-o" id="btnDownload">💾 Scarica backup</button>
         <label class="btn btn-o">📥 Importa backup<input type="file" accept=".json,.txt,application/json,text/plain" id="importInput" class="vh"></label>
       </div>
-      <p class="hint">I dati si salvano da soli sul telefono. Il backup serve se cambi telefono, se pulisci i dati del browser o per passare la rosa a un altro dirigente. Vanno bene anche i backup della versione precedente.</p>
+      <p class="hint">I dati si salvano da soli sul telefono. Il backup serve se cambi telefono, se pulisci i dati del browser o per passare la rosa a un altro dirigente.</p>
     </div>
   </section>
 
@@ -211,21 +238,18 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
     <p class="hint no-print" style="margin:0 0 10px">Anteprima del foglio A4. Premi <b>🖨️ Stampa / PDF</b> e scegli la stampante oppure "Salva come PDF".</p>
     <div class="sheet-wrap" id="sheetWrap">
       <div class="sheet" id="sheet">
-        <header class="s-top">
-          <div class="s-logo"><img id="sLogo" alt=""></div>
-          <div class="s-title"><h2>Rapporto di gara</h2><div id="sTeam"></div></div>
-          <div class="s-logo"></div>
-        </header>
 
-        <div class="s-meta"><span id="sData"></span><span id="sCampo"></span><span id="sOra"></span></div>
-
-        <div class="s-match">
-          <div class="t" id="sMatch"></div>
-          <div class="s-score">
-            <div><span>1° tempo</span><i>–</i></div>
-            <div><span>Finale</span><i>–</i></div>
+        <header class="s-head">
+          <div class="s-logo" id="sLogoBox"><img id="sLogo" alt=""><span>Logo</span></div>
+          <div class="s-mid">
+            <div class="s-kicker"><b>Rapporto di gara</b><span id="sTeam"></span></div>
+            <div class="t" id="sMatch"></div>
+            <div class="s-meta"><span id="sData"></span><span id="sCampo"></span><span id="sOra"></span></div>
           </div>
-        </div>
+          <div class="s-logo" id="sOppBox"><img id="sOppLogo" alt=""><span>Logo<br>avv.</span></div>
+          <div class="s-score"><span>Finale</span><i>–</i></div>
+        </header>
+        <div class="s-stripe"></div>
 
         <div class="s-boxes">
           <div class="box big lined"><b>Marcatori</b></div>
@@ -247,37 +271,40 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
 
         <div class="s-opp-t">Squadra avversaria</div>
         <div class="s-opp">
-          <div class="s-field">
-            <svg viewBox="-20 -5 1090 690" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="stripes" width="150" height="680" patternUnits="userSpaceOnUse">
-                  <rect width="75" height="680" fill="#e6f6ec"/><rect x="75" width="75" height="680" fill="#f2fbf5"/>
-                </pattern>
-              </defs>
-              <rect x="0" y="0" width="1050" height="680" fill="url(#stripes)"/>
-              <g fill="none" stroke="#0f172a" stroke-width="3.5">
-                <rect x="0" y="0" width="1050" height="680"/>
-                <line x1="525" y1="0" x2="525" y2="680"/>
-                <circle cx="525" cy="340" r="91.5"/>
-                <rect x="0" y="138.4" width="165" height="403.2"/>
-                <rect x="0" y="248.4" width="55" height="183.2"/>
-                <path d="M165 266.9 A91.5 91.5 0 0 1 165 413.1"/>
-                <rect x="885" y="138.4" width="165" height="403.2"/>
-                <rect x="995" y="248.4" width="55" height="183.2"/>
-                <path d="M885 266.9 A91.5 91.5 0 0 0 885 413.1"/>
-                <rect x="-15" y="303.4" width="15" height="73.2"/>
-                <rect x="1050" y="303.4" width="15" height="73.2"/>
-                <path d="M10 0 A10 10 0 0 1 0 10"/>
-                <path d="M1040 0 A10 10 0 0 0 1050 10"/>
-                <path d="M0 670 A10 10 0 0 1 10 680"/>
-                <path d="M1050 670 A10 10 0 0 0 1040 680"/>
-              </g>
-              <g fill="#0f172a">
-                <circle cx="525" cy="340" r="5"/><circle cx="110" cy="340" r="5"/><circle cx="940" cy="340" r="5"/>
-              </g>
-            </svg>
+          <div class="s-left">
+            <div class="s-field">
+              <svg viewBox="-20 -5 1090 690" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="stripes" width="150" height="680" patternUnits="userSpaceOnUse">
+                    <rect width="75" height="680" fill="#ececec"/><rect x="75" width="75" height="680" fill="#f7f7f7"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="1050" height="680" fill="url(#stripes)"/>
+                <g fill="none" stroke="#111" stroke-width="3.5">
+                  <rect x="0" y="0" width="1050" height="680"/>
+                  <line x1="525" y1="0" x2="525" y2="680"/>
+                  <circle cx="525" cy="340" r="91.5"/>
+                  <rect x="0" y="138.4" width="165" height="403.2"/>
+                  <rect x="0" y="248.4" width="55" height="183.2"/>
+                  <path d="M165 266.9 A91.5 91.5 0 0 1 165 413.1"/>
+                  <rect x="885" y="138.4" width="165" height="403.2"/>
+                  <rect x="995" y="248.4" width="55" height="183.2"/>
+                  <path d="M885 266.9 A91.5 91.5 0 0 0 885 413.1"/>
+                  <rect x="-15" y="303.4" width="15" height="73.2"/>
+                  <rect x="1050" y="303.4" width="15" height="73.2"/>
+                  <path d="M10 0 A10 10 0 0 1 0 10"/>
+                  <path d="M1040 0 A10 10 0 0 0 1050 10"/>
+                  <path d="M0 670 A10 10 0 0 1 10 680"/>
+                  <path d="M1050 670 A10 10 0 0 0 1040 680"/>
+                </g>
+                <g fill="#111">
+                  <circle cx="525" cy="340" r="5"/><circle cx="110" cy="340" r="5"/><circle cx="940" cy="340" r="5"/>
+                </g>
+              </svg>
+            </div>
+            <div class="box lined"><b>Note</b></div>
           </div>
-          <div class="box lined"><b>Formazione / note avversari</b></div>
+          <div class="box lined"><b>Formazione avversaria / note</b></div>
         </div>
 
         <footer class="s-foot" id="sMotto"></footer>
@@ -286,15 +313,15 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
   </section>
 </main>
 
-<button class="btn btn-g fab no-print" id="btnPrint">🖨️ Stampa / PDF</button>
+<button class="btn btn-k fab no-print" id="btnPrint">🖨️ Stampa / PDF</button>
 <div class="toast no-print" id="toast"></div>
 
 <script>
 const $ = s => document.querySelector(s);
 // Stesse chiavi della versione precedente: i dati già salvati restano validi
-const K = { h:'calcio_header_data', r:'calcio_roster_data', l:'calcio_saved_logo' };
+const K = { h:'calcio_header_data', r:'calcio_roster_data', l:'calcio_saved_logo', o:'calcio_opp_logo' };
 const MAX_ROWS = 20;
-const DEF_PLAYERS = [];
+const DEF_PLAYERS = [ ];
 const DEF_HEADER = {
   teamName:'CALCIO CALDIERO TERME', data:'26 aprile 2026',
   campo:'Campo Comunale Via San Matteo – Soave (VR)', ora:'Ore 10.30',
@@ -335,6 +362,7 @@ function loadAll(){
   let r = null; try { r = JSON.parse(localStorage.getItem(K.r)); } catch(e){}
   roster = Array.isArray(r) ? cleanRoster(r) : defRoster();
   showLogo(localStorage.getItem(K.l) || '');
+  showOppLogo(localStorage.getItem(K.o) || '');
 }
 
 /* ---------- foglio ---------- */
@@ -377,7 +405,7 @@ function renderRoster(){
       '<button class="del" aria-label="Elimina">×</button>';
     li.querySelector('.num').textContent = p.active ? ++n : 'OFF';
     li.querySelector('.pname').textContent = p.name;
-    const cb = li.querySelector('input'); cb.checked = p.active;
+    li.querySelector('input').checked = p.active;
     const sel = li.querySelector('select'); sel.value = p.role; sel.disabled = !p.active;
     ul.appendChild(li);
   });
@@ -394,7 +422,7 @@ function addPlayer(){
   inp.value = ''; commit(); toast(`${name} aggiunto`);
 }
 
-/* drag & drop con il dito (senza librerie esterne) */
+/* drag & drop con il dito */
 let dragEl = null, lastY = 0, raf = 0;
 function reorder(){
   const ul = $('#plist');
@@ -419,8 +447,8 @@ function endDrag(){
   dragEl = null; commit();
 }
 
-/* ---------- logo ---------- */
-function loadLogo(file){
+/* ---------- loghi ---------- */
+function readImage(file, cb){
   if (!file) return;
   const url = URL.createObjectURL(file), img = new Image();
   img.onload = () => {
@@ -429,20 +457,22 @@ function loadLogo(file){
     c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     URL.revokeObjectURL(url);
-    const data = c.toDataURL('image/png');
-    if (store(K.l, data)){ showLogo(data); toast('Logo salvato'); }
+    cb(c.toDataURL('image/png'));
   };
   img.onerror = () => toast('Immagine non leggibile');
   img.src = url;
 }
-function showLogo(d){
-  [$('#sLogo'), $('#logoPrev img')].forEach(i => {
-    if (d){ i.src = d; i.style.display = 'block'; } else { i.removeAttribute('src'); i.style.display = 'none'; }
-  });
-  $('#logoPrev span').style.display = d ? 'none' : '';
-  makeTouchIcon(d);
+function paintLogo(prevSel, boxSel, d){
+  const prevImg = $(prevSel + ' img'), box = $(boxSel), sheetImg = box.querySelector('img');
+  [prevImg, sheetImg].forEach(i => { if (d) i.src = d; else i.removeAttribute('src'); });
+  prevImg.style.display = d ? 'block' : 'none';
+  $(prevSel + ' span').style.display = d ? 'none' : '';
+  box.classList.toggle('has', !!d);
 }
-// icona per la schermata Home di iPhone (usa il logo se c'è)
+function showLogo(d){ paintLogo('#logoPrev', '#sLogoBox', d); makeTouchIcon(d); }
+function showOppLogo(d){ paintLogo('#oppPrev', '#sOppBox', d); }
+
+// icona per la schermata Home di iPhone
 function makeTouchIcon(d){
   const c = document.createElement('canvas'); c.width = c.height = 180;
   const x = c.getContext('2d');
@@ -456,7 +486,7 @@ function makeTouchIcon(d){
     };
     i.src = d;
   } else {
-    x.fillStyle = '#1e3a8a'; x.fillRect(0,0,180,180);
+    x.fillStyle = '#111'; x.fillRect(0,0,180,180);
     x.fillStyle = '#fff'; x.font = 'bold 70px system-ui,Arial'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText('RG', 90, 95); done();
   }
@@ -464,8 +494,9 @@ function makeTouchIcon(d){
 
 /* ---------- backup ---------- */
 function backupData(){
-  return { app:'rapporto-gara', version:2, savedAt:new Date().toISOString(),
-           header:getHeader(), logo:localStorage.getItem(K.l) || '', roster };
+  return { app:'rapporto-gara', version:3, savedAt:new Date().toISOString(),
+           header:getHeader(), logo:localStorage.getItem(K.l) || '',
+           oppLogo:localStorage.getItem(K.o) || '', roster };
 }
 function backupName(ext){ return `rapporto_gara_backup_${new Date().toISOString().slice(0,10)}.${ext}`; }
 function downloadBackup(){
@@ -480,7 +511,7 @@ function shareFile(){
   const txt = JSON.stringify(backupData(), null, 2);
   const candidates = [
     new File([txt], backupName('json'), { type:'application/json' }),
-    new File([txt], backupName('txt'),  { type:'text/plain' })   // alcuni Android non condividono .json
+    new File([txt], backupName('txt'),  { type:'text/plain' })
   ];
   return candidates.find(f => navigator.canShare && navigator.canShare({ files:[f] }));
 }
@@ -502,6 +533,7 @@ function importBackup(file){
       roster = cleanRoster(r); saveRoster();
       if (d.header){ FIELDS.forEach(f => { if (d.header[f] != null) $('#in_'+f).value = d.header[f]; }); saveHeader(); }
       if (d.logo && store(K.l, d.logo)) showLogo(d.logo);
+      if (d.oppLogo && store(K.o, d.oppLogo)) showOppLogo(d.oppLogo);
       renderRoster(); renderTable(); toast('✅ Backup importato');
     } catch(e){ toast('❌ File di backup non valido'); }
   };
@@ -563,8 +595,10 @@ ul.addEventListener('pointermove', e => { if (dragEl) lastY = e.clientY; });
 ul.addEventListener('pointerup', endDrag);
 ul.addEventListener('pointercancel', endDrag);
 
-$('#logoInput').onchange = e => { loadLogo(e.target.files[0]); e.target.value = ''; };
+$('#logoInput').onchange = e => { readImage(e.target.files[0], d => { if (store(K.l, d)){ showLogo(d); toast('Logo salvato'); } }); e.target.value = ''; };
+$('#oppLogoInput').onchange = e => { readImage(e.target.files[0], d => { if (store(K.o, d)){ showOppLogo(d); toast('Logo avversario salvato'); } }); e.target.value = ''; };
 $('#btnLogoDel').onclick = () => { localStorage.removeItem(K.l); showLogo(''); toast('Logo rimosso'); };
+$('#btnOppDel').onclick = () => { localStorage.removeItem(K.o); showOppLogo(''); toast('Logo avversario rimosso'); };
 
 $('#btnDownload').onclick = downloadBackup;
 $('#btnShare').hidden = !shareFile();
@@ -585,7 +619,7 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 if (!standalone){
   if (location.protocol === 'file:'){
-    $('#installText').textContent = 'Stai usando il file in locale: funziona tutto (salvataggio, stampa, backup), ma per installarlo come app va pubblicato su un indirizzo https (vedi istruzioni).';
+    $('#installText').textContent = 'Stai usando il file in locale: funziona tutto, ma per installarlo come app va pubblicato su un indirizzo https.';
     $('#installCard').hidden = false;
   } else if (isIOS){
     $('#installText').innerHTML = 'Su iPhone apri questa pagina con <b>Safari</b>, tocca <b>Condividi</b> (quadrato con freccia) e poi <b>Aggiungi alla schermata Home</b>.';
