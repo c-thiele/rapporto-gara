@@ -1,4 +1,4 @@
-const CACHE = 'rapporto-gara-v2';
+const CACHE = 'rapporto-gara-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
