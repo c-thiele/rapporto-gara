@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#1e3a8a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -135,6 +135,40 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
   .sheet{transform:none!important;width:100%;height:270mm;padding:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
+/* ===== TEMA BLU (come la prima versione) ===== */
+:root{--acc:#1e3a8a;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9}
+.appbar{background:#1e3a8a}
+.appbar::after{display:none}
+.tab{color:#c7d2fe}
+.card h2{color:#1e3a8a}
+.f input:focus,.add input:focus{outline-color:#2563eb}
+.btn-p{background:#1e3a8a}
+.btn-k{background:#16a34a;border:0;box-shadow:0 8px 20px rgba(22,163,74,.35)}
+.num{background:#1e3a8a}
+.pi.drag{background:#dbeafe;border-color:#2563eb}
+.pi input[type=checkbox]{accent-color:#1e3a8a}
+.pi select{color:#dc2626}
+.toast{background:#0f172a}
+/* foglio */
+.sheet{color:#0f172a}
+.s-kicker b{color:#1e3a8a}
+.s-mid .t{background:#1e3a8a}
+.s-score{border-color:#1e3a8a}
+.s-score span{background:#1e3a8a}
+.s-stripe{height:.7mm;background:#1e3a8a;border:0}
+.box{border-color:#0f172a}
+.box b{color:#1e3a8a;border-bottom-color:#cbd5e1}
+.s-table th,.s-table td{border-color:#0f172a}
+.s-table th{background:#f1f5f9;color:#0f172a}
+.s-table tbody tr:nth-child(even) td{background:#f8fafc}
+.s-table td.num{color:#1e3a8a;background:#eef2ff!important}
+.s-table td.role{color:#dc2626}
+.s-opp-t{color:#1e3a8a}
+.s-opp-t::before,.s-opp-t::after{background:#1e3a8a}
+.s-field{border-color:#0f172a}
+#stripes rect:first-child{fill:#e6f6ec}
+#stripes rect:last-child{fill:#f2fbf5}
+.s-foot{border-top-color:#1e3a8a}
 </style>
 </head>
 <body>
@@ -486,7 +520,7 @@ function makeTouchIcon(d){
     };
     i.src = d;
   } else {
-    x.fillStyle = '#111'; x.fillRect(0,0,180,180);
+    x.fillStyle = '#1e3a8a'; x.fillRect(0,0,180,180);
     x.fillStyle = '#fff'; x.font = 'bold 70px system-ui,Arial'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText('RG', 90, 95); done();
   }
