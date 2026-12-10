@@ -147,19 +147,25 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
 .seg button{flex:1;border:0;background:none;font:inherit;font-weight:700;font-size:14px;padding:9px;border-radius:9px;color:#475569;cursor:pointer}
 .seg button.on{background:#fff;color:#1e3a8a;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
-/* ===== PIAZZATI (foglio) ===== */
-.sheet.sp-sheet{display:block;height:auto;min-height:297mm;overflow:visible}
-.sp-sheet .s-head{grid-template-columns:17mm 1fr 17mm}
-.sps{break-inside:avoid;page-break-inside:avoid;margin-top:2.5mm;border:.4mm solid #0f172a;border-radius:1mm;overflow:hidden}
-.sps h3{margin:0;background:#1e3a8a;color:#fff;font-size:2.9mm;font-weight:900;text-transform:uppercase;letter-spacing:.4mm;padding:1mm 2mm}
-.sps .b{display:grid;grid-template-columns:1fr 1fr;gap:0 4mm;padding:1.5mm 2mm 2mm}
-.sps .b.img{grid-template-columns:100mm 1fr}
-.sps img{width:100%;max-height:72mm;object-fit:contain;object-position:left top;display:block}
-.spr{display:flex;align-items:flex-end;gap:2mm;border-bottom:.25mm solid #94a3b8;min-height:5.6mm;padding-bottom:.5mm}
-.spr b{flex:0 0 auto;max-width:55%;font-size:2.4mm;font-weight:800;color:#1e3a8a;text-transform:uppercase;letter-spacing:.1mm}
-.spr span{flex:1;font-size:3.2mm;font-weight:800;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sps .note{grid-column:1/-1;margin-top:1.5mm;font-size:2.9mm;white-space:pre-wrap}
-.sps .note b{color:#1e3a8a;text-transform:uppercase;font-size:2.4mm}
+/* ===== PIAZZATI (foglio, 4 pagine come il Word) ===== */
+.sp-book{width:210mm;transform-origin:top left}
+.sp-page{width:210mm;height:297mm;padding:10mm 8mm;background:#fff;color:#0f172a;box-shadow:0 4px 24px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden;line-height:1.2}
+.sp-page + .sp-page{margin-top:8mm}
+.sp-page>*{flex:none}
+.sp-page .s-head{grid-template-columns:17mm 1fr 17mm}
+.sps{display:flex;flex-direction:column;margin-top:4mm;border:.5mm solid #0f172a;border-radius:1.5mm;overflow:hidden}
+.sps.grow{flex:1 1 0;min-height:0}
+.sps h3{flex:none;margin:0;background:#1e3a8a;color:#fff;font-size:4.6mm;font-weight:900;text-transform:uppercase;letter-spacing:.5mm;padding:2mm 3mm}
+.sps .pic{flex:1 1 0;min-height:0;padding:2.5mm 3mm 0;display:flex;align-items:center;justify-content:center}
+.sps .pic img{max-width:100%;max-height:100%;object-fit:contain;display:block;border:.3mm solid #cbd5e1}
+.sps .rows{flex:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;gap:0 8mm;padding:1mm 4mm 3mm}
+.spr{display:flex;align-items:flex-end;gap:3mm;border-bottom:.3mm solid #94a3b8;min-height:9.5mm;padding-bottom:1mm}
+.spr b{flex:0 0 auto;max-width:58%;font-size:3.7mm;font-weight:800;color:#1e3a8a;text-transform:uppercase;letter-spacing:.1mm}
+.spr span{flex:1;font-size:5mm;font-weight:800;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sps .note{flex:none;padding:0 4mm 3mm;font-size:4mm;white-space:pre-wrap}
+.sps .note b{color:#1e3a8a;text-transform:uppercase;font-size:3.4mm}
+.sp-foot{margin-top:auto;padding-top:2mm;display:flex;justify-content:space-between;font-size:3mm;font-weight:900;letter-spacing:.5mm;text-transform:uppercase;color:#1e3a8a}
+.sp-page .sps:last-of-type{margin-bottom:2mm}
 
 /* ===== STAMPA ===== */
 @page{size:A4 portrait;margin:12mm 10mm}
@@ -170,7 +176,9 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
   main{padding:0;margin:0;max-width:none}
   .sheet-wrap{width:auto!important;height:auto!important;overflow:visible}
   .sheet{transform:none!important;width:100%;height:270mm;padding:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
-  .sheet.sp-sheet{height:auto;min-height:0;break-inside:auto;page-break-inside:auto}
+  .sp-book{transform:none!important;width:100%}
+  .sp-page{width:100%;height:270mm;padding:0;margin:0!important;box-shadow:none;break-after:page;page-break-after:always}
+  .sp-page:last-child{break-after:auto;page-break-after:auto}
   *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 /* ===== TEMA BLU (come la prima versione) ===== */
@@ -338,19 +346,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:70
     </div>
     <p class="hint no-print" style="margin:0 0 10px">Anteprima del foglio A4. Premi <b>🖨️ Stampa / PDF</b> e scegli la stampante oppure "Salva come PDF".</p>
     <div class="sheet-wrap" id="spWrap" hidden>
-      <div class="sheet sp-sheet" id="spSheet">
-        <header class="s-head">
-          <div class="s-logo" id="spLogoBox"><img alt=""><span>Logo</span></div>
-          <div class="s-mid">
-            <div class="s-kicker"><b>Calci piazzati</b><span id="spTeam"></span></div>
-            <div class="t" id="spMatch"></div>
-            <div class="s-meta"><span id="spData"></span><span id="spCampo"></span><span id="spOra"></span></div>
-          </div>
-          <div class="s-logo" id="spOppBox"><img alt=""><span>Logo<br>avv.</span></div>
-        </header>
-        <div class="s-stripe"></div>
-        <div id="spSheetBody"></div>
-      </div>
+      <div class="sp-book" id="spSheet"></div>
     </div>
     <div class="sheet-wrap" id="sheetWrap">
       <div class="sheet" id="sheet">
@@ -492,11 +488,7 @@ function renderHeader(){
   $('#sMatch').textContent = h.match;
   $('#sMotto').textContent = h.motto;
   $('#appSub').textContent = h.match;
-  $('#spTeam').textContent = h.teamName;
-  $('#spData').textContent = h.data;
-  $('#spCampo').textContent = h.campo;
-  $('#spOra').textContent = h.ora;
-  $('#spMatch').textContent = h.match;
+  renderSpSheet();
 }
 function renderTable(){
   const tb = $('#sBody'); tb.innerHTML = '';
@@ -595,13 +587,8 @@ function paintLogo(prevSel, boxSel, d){
   $(prevSel + ' span').style.display = d ? 'none' : '';
   box.classList.toggle('has', !!d);
 }
-function paintBox(boxSel, d){
-  const box = $(boxSel), i = box.querySelector('img');
-  if (d) i.src = d; else i.removeAttribute('src');
-  box.classList.toggle('has', !!d);
-}
-function showLogo(d){ paintLogo('#logoPrev', '#sLogoBox', d); paintBox('#spLogoBox', d); makeTouchIcon(d); }
-function showOppLogo(d){ paintLogo('#oppPrev', '#sOppBox', d); paintBox('#spOppBox', d); }
+function showLogo(d){ paintLogo('#logoPrev', '#sLogoBox', d); renderSpSheet(); makeTouchIcon(d); }
+function showOppLogo(d){ paintLogo('#oppPrev', '#sOppBox', d); renderSpSheet(); }
 
 // icona per la schermata Home di iPhone
 function makeTouchIcon(d){
@@ -733,32 +720,61 @@ function renderSp(){
   renderSpSheet();
 }
 
+// Stessa divisione in pagine del modulo Word
+const SP_PAGES = [['angFav'], ['angContro'], ['dirFav', 'trqFav'], ['barriera', 'trqContro']];
+function spHead(h){
+  const head = el('header', 's-head');
+  const logo = (k, txt) => {
+    const d = localStorage.getItem(k) || '', bx = el('div', 's-logo' + (d ? ' has' : ''));
+    const i = el('img'); i.alt = ''; if (d) i.src = d; bx.appendChild(i);
+    const sp = el('span'); sp.innerHTML = txt; bx.appendChild(sp); return bx;
+  };
+  head.appendChild(logo(K.l, 'Logo'));
+  const mid = el('div', 's-mid');
+  const k = el('div', 's-kicker'); k.appendChild(el('b', null, 'Calci piazzati')); k.appendChild(el('span', null, h.teamName)); mid.appendChild(k);
+  mid.appendChild(el('div', 't', h.match));
+  const m = el('div', 's-meta'); [h.data, h.campo, h.ora].forEach(x => m.appendChild(el('span', null, x))); mid.appendChild(m);
+  head.appendChild(mid);
+  head.appendChild(logo(K.o, 'Logo<br>avv.'));
+  return head;
+}
+function spSection(def){
+  const s = sp.sections[def.id];
+  const sc = def.scheme ? schemeById(s.scheme) : null;
+  const sec = el('section', 'sps' + (sc ? ' grow' : ''));
+  sec.appendChild(el('h3', null, def.title));
+  if (sc){
+    const pic = el('div', 'pic'), img = el('img'); img.alt = ''; img.src = sc.src;
+    pic.appendChild(img); sec.appendChild(pic);
+  }
+  const rows = el('div', 'rows');
+  rows.style.gridTemplateRows = `repeat(${Math.ceil(def.slots.length / 2)}, auto)`;
+  def.slots.forEach((lab, i) => {
+    const r = el('div', 'spr');
+    r.appendChild(el('b', null, lab));
+    r.appendChild(el('span', null, s.players[i]));
+    rows.appendChild(r);
+  });
+  sec.appendChild(rows);
+  if (s.note.trim()){
+    const n = el('div', 'note'); n.appendChild(el('b', null, 'Note: ')); n.appendChild(document.createTextNode(s.note.trim()));
+    sec.appendChild(n);
+  }
+  return sec;
+}
 function renderSpSheet(){
-  const box = $('#spSheetBody'); box.innerHTML = '';
-  SP_DEF.forEach(def => {
-    const s = sp.sections[def.id];
-    const sec = el('section', 'sps');
-    sec.appendChild(el('h3', null, def.title));
-    const sc = def.scheme ? schemeById(s.scheme) : null;
-    const b = el('div', 'b' + (sc ? ' img' : ''));
-    if (sc){ const img = el('img'); img.alt = ''; img.onload = () => { if (sheetMode === 'sp') fitPreview(); }; img.src = sc.src; b.appendChild(img); }
-    const rows = el('div');
-    // senza immagine le righe vanno su due colonne
-    const cols = sc ? [rows] : [rows, el('div')];
-    const half = Math.ceil(def.slots.length / cols.length);
-    def.slots.forEach((lab, i) => {
-      const r = el('div', 'spr');
-      r.appendChild(el('b', null, lab));
-      r.appendChild(el('span', null, s.players[i]));
-      cols[Math.floor(i / half)].appendChild(r);
-    });
-    cols.forEach(c => b.appendChild(c));
-    if (s.note.trim()){
-      const n = el('div', 'note'); n.appendChild(el('b', null, 'Note: ')); n.appendChild(document.createTextNode(s.note.trim()));
-      b.appendChild(n);
-    }
-    sec.appendChild(b);
-    box.appendChild(sec);
+  if (!sp.sections.angFav) return; // non ancora caricato
+  const book = $('#spSheet'); book.innerHTML = '';
+  const h = getHeader();
+  SP_PAGES.forEach((ids, n) => {
+    const pg = el('div', 'sp-page');
+    pg.appendChild(spHead(h));
+    pg.appendChild(el('div', 's-stripe'));
+    ids.forEach(id => pg.appendChild(spSection(SP_DEF.find(d => d.id === id))));
+    const f = el('footer', 'sp-foot');
+    f.appendChild(el('span', null, h.motto)); f.appendChild(el('span', null, `Pagina ${n + 1} di ${SP_PAGES.length}`));
+    pg.appendChild(f);
+    book.appendChild(pg);
   });
   if (sheetMode === 'sp' && curTab === 'pSheet') fitPreview();
 }

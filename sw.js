@@ -1,4 +1,4 @@
-const CACHE = 'rapporto-gara-v5';
+const CACHE = 'rapporto-gara-v6';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg',
   './schemi/angolo-favore.png', './schemi/angolo-contro.png', './schemi/trequarti-favore.png', './schemi/trequarti-contro.png'];
 
