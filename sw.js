@@ -1,5 +1,6 @@
-const CACHE = 'rapporto-gara-v4';
-const FILES = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE = 'rapporto-gara-v5';
+const FILES = ['./', './index.html', './manifest.json', './icon.svg',
+  './schemi/angolo-favore.png', './schemi/angolo-contro.png', './schemi/trequarti-favore.png', './schemi/trequarti-contro.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
